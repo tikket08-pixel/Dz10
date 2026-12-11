@@ -12,14 +12,14 @@
             }
             _people = people;
         }
-        // Метод для вывода списка возможных увлечений
+
         public void ShowOptions()
         {
             foreach (var person in _people)
                 Console.WriteLine(person);
         }
 
-        // Метод для обработки ввода пользователя и проверки совпадений
+       
         public void ProcessEvent(string eventChoice)
         {
             bool foundMatch = false;

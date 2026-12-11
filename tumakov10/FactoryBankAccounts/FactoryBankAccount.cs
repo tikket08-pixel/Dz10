@@ -6,18 +6,18 @@ namespace tumakov10.FactoryBankAccounts
     {
         private Dictionary<string, BankAccount> accounts = new Dictionary<string, BankAccount>();
 
-        //Метод для создания нового счёта без начальной суммы
+        
         public void CreateAccount(string accountNumber, string ownerName)
         {
 
             var account = new BankAccount(accountNumber, ownerName);
             if (!accounts.ContainsKey(accountNumber))
-            { // проверяем, существует ли уже счёт с таким же номером
+            { 
                 accounts.Add(accountNumber, account);
             }
         }
 
-        //Метод для создания нового счёта с начальной суммой
+        
         public void CreateAccount(string accountNumber, string ownerName, decimal myBalance)
         {
             var account = new BankAccount(accountNumber, ownerName, myBalance);
@@ -26,13 +26,13 @@ namespace tumakov10.FactoryBankAccounts
                 accounts.Add(accountNumber, account);
             }
         }
-        //Метод закрытия счёта
+        
         public bool CloseAccount(string accountNumber)
         {
             return accounts.Remove(accountNumber);
         }
 
-        //Получение баланса счёта
+        
         public decimal GetBalance(string accountNumber)
         {
             if (accounts.TryGetValue(accountNumber, out var account))

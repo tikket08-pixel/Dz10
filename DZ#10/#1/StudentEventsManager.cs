@@ -6,7 +6,7 @@
 
         public StudentEventsManager()
         {
-            _students = ReadStudentsFromFile("../../../#1/students.txt"); // читаем список студентов при создании экземпляра класса
+            _students = ReadStudentsFromFile("../../../#1/students.txt"); 
         }
         private Dictionary<string, List<string>> ReadStudentsFromFile(string filePath)
         {
@@ -18,7 +18,7 @@
             {
                 var parts = line.Split(';');
                 if (parts.Length != 2 || string.IsNullOrWhiteSpace(parts[0]) || string.IsNullOrWhiteSpace(parts[1]))
-                    continue; // пропускаем некорректные строки
+                    continue; 
 
                 var group = parts[0].Trim();
                 var student = parts[1].Trim();
@@ -34,12 +34,11 @@
         {
             Random rnd = new Random();
             var result = new List<(string Name, string Group)>();
-            foreach (var group in _students.Keys.OrderBy(g => g)) // перебираем группы
+            foreach (var group in _students.Keys.OrderBy(g => g)) 
             {
                 var currentGroupStudents = _students[group];
-                //Перемешиваем список студентов внутри группы
-                currentGroupStudents.Shuffle(rnd); // используем расширение метода Shuffle для рандомизации порядка студентов
-                //выбираем первых numPerGroup студентов
+               
+                currentGroupStudents.Shuffle(rnd); 
                 result.AddRange(currentGroupStudents.Take(numPerGroup).Select(s => (s, group)));
             }
             return result;
@@ -58,7 +57,7 @@
         }
     }
 
-    // Расширение метода для перемешивания списков
+    
     static class Extensions
     {
         public static void Shuffle<T>(this IList<T> list, Random rng)

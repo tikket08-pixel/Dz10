@@ -33,13 +33,13 @@
                 return nextAccountNumber++.ToString();
             }
 
-            //Реализуем метод ToString(), выводящий полную информацию о счёте
+            
             public override string ToString()
             {
                 return $"Номер счёта: {accountNumber}, Имя владельца: {ownerName}, Текущий баланс: {balance}";
             }
 
-            //Переопределим метод Equals()
+            
             public override bool Equals(object obj)
             {
                 if (obj is MyBankAccount other)
@@ -51,7 +51,7 @@
                 return false;
             }
 
-            //Переопределим метод GetHashCode()
+            
             public override int GetHashCode()
             {
                 unchecked
@@ -64,7 +64,7 @@
                 }
             }
 
-            //Перегрузка оператора ==
+           
             public static bool operator ==(MyBankAccount a, MyBankAccount b)
             {
                 if ((object)a == null || (object)b == null)
@@ -72,7 +72,7 @@
                 return a.Equals(b);
             }
 
-            //Перегрузка оператора !=
+            
             public static bool operator !=(MyBankAccount a, MyBankAccount b)
             {
                 return !(a == b);
