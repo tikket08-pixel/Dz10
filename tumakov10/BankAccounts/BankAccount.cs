@@ -7,7 +7,7 @@
         public decimal Balance { get; set; }
         internal BankAccount(string accountNumber, string ownerName)
         {
-            AccountNumber = accountNumber; 
+            AccountNumber = accountNumber;  
             OwnerName = ownerName;
             Balance = 0m;
         }
