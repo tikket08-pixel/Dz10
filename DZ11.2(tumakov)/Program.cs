@@ -15,7 +15,7 @@ namespace MyApp
             firstAccount.Deposit(500m);     
             firstAccount.Transfer(secondAccount, 800m);   
 
-            firstAccount.ShowAccountDetails();
+            firstAccount.ShowAccountDetails(); 
             secondAccount.ShowAccountDetails();
         }
     }
