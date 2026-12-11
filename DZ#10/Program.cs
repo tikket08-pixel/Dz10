@@ -32,7 +32,7 @@ namespace MyApp
             var tracker = new EventTracker(people);
             Console.WriteLine("Выберите увлечение:");
             tracker.ShowOptions();
-            Console.Write("Ваш выбор: ");
+            Console.Write("Ваш  выбор: ");
             string eventChoice = Console.ReadLine();
             tracker.ProcessEvent(eventChoice);
         }
