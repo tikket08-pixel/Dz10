@@ -6,6 +6,6 @@
     <RootNamespace>DZ11._2_tumakov_</RootNamespace>
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>enable</Nullable>
-  </PropertyGroup>
+  </PropertyGroup> 
 
 </Project>
