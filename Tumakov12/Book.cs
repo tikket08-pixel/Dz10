@@ -1,13 +1,7 @@
 namespace Tumakov12.Books;
 
-/// <summary>
-/// Делегат для сравнения двух книг по выбранному критерию.
-/// </summary>
 public delegate int BookComparison(Book first, Book second);
 
-/// <summary>
-/// Книга для домашнего задания 12.2.
-/// </summary>
 public sealed class Book
 {
     public string Title { get; }

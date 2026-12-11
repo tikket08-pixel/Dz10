@@ -1,8 +1,5 @@
 namespace Tasks.Hobbies;
 
-/// <summary>
-/// Сценарий выполнения задачи 2.
-/// </summary>
 public static class Task2Runner
 {
     public static void Run()

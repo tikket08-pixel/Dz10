@@ -1,10 +1,5 @@
 namespace Tasks.Students;
 
-/// <summary>
-/// Чтение списка студентов из текстового файла.
-/// Формат строки: Группа;ФИО студента.
-/// Пустые строки и строки, начинающиеся с #, пропускаются.
-/// </summary>
 public static class StudentsFile
 {
     public static List<Student> Load(string filePath)

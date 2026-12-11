@@ -1,8 +1,5 @@
 namespace Tasks.Hobbies;
 
-/// <summary>
-/// Человек с увлечением и реакцией на подходящее событие.
-/// </summary>
 public sealed class Person
 {
     private readonly string[] _keywords;

@@ -1,9 +1,5 @@
 namespace Tumakov11.BankAccounts;
 
-/// <summary>
-/// Банковский счёт. Конструкторы имеют модификатор internal, поэтому создавать
-/// счета можно только изнутри сборки — через фабрику <see cref="FactoryBankAccount"/>.
-/// </summary>
 public class BankAccount
 {
     private static long _nextAccountNumber = 1;

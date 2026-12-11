@@ -1,9 +1,5 @@
 namespace Tumakov12.BankAccounts;
 
-/// <summary>
-/// Банковский счёт для упражнения 12.1: переопределены ToString, Equals,
-/// GetHashCode и операторы == / !=.
-/// </summary>
 public class BankAccount
 {
     public string AccountNumber { get; }

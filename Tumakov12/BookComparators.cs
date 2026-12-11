@@ -1,9 +1,5 @@
 namespace Tumakov12.Books;
 
-/// <summary>
-/// Готовые методы сравнения книг по одному полю.
-/// В тестовом примере из них создаются экземпляры делегата <see cref="BookComparison"/>.
-/// </summary>
 public static class BookComparators
 {
     public static int ByTitle(Book first, Book second)

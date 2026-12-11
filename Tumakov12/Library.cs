@@ -1,8 +1,5 @@
 namespace Tumakov12.Books;
 
-/// <summary>
-/// Контейнер для множества книг (массив книг) с сортировкой по делегату.
-/// </summary>
 public sealed class Library
 {
     private readonly Book[] _books;
@@ -14,9 +11,6 @@ public sealed class Library
 
     public IReadOnlyList<Book> Books => _books;
 
-    /// <summary>
-    /// Сортирует массив книг согласно критерию, который задаёт переданный экземпляр делегата.
-    /// </summary>
     public void Sort(BookComparison comparison)
     {
         if (comparison is null)

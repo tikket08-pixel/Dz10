@@ -1,8 +1,5 @@
 namespace Tasks.Hobbies;
 
-/// <summary>
-/// Отслеживание событий по увлечениям людей.
-/// </summary>
 public sealed class HobbyEventTracker
 {
     private readonly IReadOnlyList<Person> _people;

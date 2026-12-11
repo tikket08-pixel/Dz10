@@ -1,9 +1,5 @@
 namespace Tumakov12.Rationals;
 
-/// <summary>
-/// Рациональное число (дробь) для упражнения 12.2.
-/// Дробь всегда хранится в несократимом виде с положительным знаменателем.
-/// </summary>
 public sealed class Rational
 {
     public int Numerator { get; }
@@ -115,10 +111,6 @@ public sealed class Rational
             (long)left.Denominator * right.Numerator);
     }
 
-    /// <summary>
-    /// Остаток от деления: left - trunc(left / right) * right.
-    /// Как и для вещественных чисел C#, знак остатка совпадает со знаком делимого.
-    /// </summary>
     public static Rational operator %(Rational left, Rational right)
     {
         if (right.Numerator == 0)
@@ -133,13 +125,11 @@ public sealed class Rational
         return left - right * quotient;
     }
 
-    /// <summary>Увеличение дроби на единицу.</summary>
     public static Rational operator ++(Rational value)
     {
         return new Rational((long)value.Numerator + value.Denominator, value.Denominator);
     }
 
-    /// <summary>Уменьшение дроби на единицу.</summary>
     public static Rational operator --(Rational value)
     {
         return new Rational((long)value.Numerator - value.Denominator, value.Denominator);
@@ -175,25 +165,21 @@ public sealed class Rational
         return left.CompareTo(right) >= 0;
     }
 
-    /// <summary>Преобразование дроби в целое число (отбрасывание дробной части).</summary>
     public static explicit operator int(Rational value)
     {
         return value.Numerator / value.Denominator;
     }
 
-    /// <summary>Преобразование дроби в число с плавающей точкой float.</summary>
     public static explicit operator float(Rational value)
     {
         return (float)value.Numerator / value.Denominator;
     }
 
-    /// <summary>Преобразование целого числа в дробь.</summary>
     public static implicit operator Rational(int value)
     {
         return new Rational(value, 1);
     }
 
-    /// <summary>Преобразование float в дробь (приближённое, с точностью до 6 знаков).</summary>
     public static explicit operator Rational(float value)
     {
         if (float.IsNaN(value) || float.IsInfinity(value))

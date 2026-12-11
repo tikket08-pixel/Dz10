@@ -3,12 +3,6 @@ using System.Text;
 
 namespace Tasks.Students;
 
-/// <summary>
-/// Работа с файлом истории мероприятий.
-/// Формат записи:
-/// 30.11.2022; Театральная постановка; Участники:
-///     Игорь Петров (Группа А)
-/// </summary>
 public sealed class EventHistoryFile
 {
     private readonly string _filePath;
@@ -99,9 +93,6 @@ public sealed class EventHistoryFile
         return events;
     }
 
-    /// <summary>
-    /// Возвращает последние count мероприятий по дате проведения.
-    /// </summary>
     public IReadOnlyList<ScheduledEvent> LoadLast(int count)
     {
         if (count <= 0)
@@ -115,9 +106,6 @@ public sealed class EventHistoryFile
             .ToList();
     }
 
-    /// <summary>
-    /// Создаёт запись о мероприятии (если файла нет — создаёт файл).
-    /// </summary>
     public void CreateEvent(DateTime date, string name)
     {
         EnsureDirectoryExists();
@@ -126,9 +114,6 @@ public sealed class EventHistoryFile
         writer.WriteLine($"{date:dd.MM.yyyy}; {name}; Участники:");
     }
 
-    /// <summary>
-    /// Дозаписывает в файл участников мероприятия с их группами.
-    /// </summary>
     public void AppendParticipants(IEnumerable<Student> participants)
     {
         EnsureDirectoryExists();

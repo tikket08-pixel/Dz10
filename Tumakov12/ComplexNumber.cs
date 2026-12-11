@@ -2,9 +2,6 @@ using System.Globalization;
 
 namespace Tumakov12.ComplexNumbers;
 
-/// <summary>
-/// Комплексное число для домашнего задания 12.1.
-/// </summary>
 public sealed class ComplexNumber
 {
     private const double Epsilon = 1e-9;

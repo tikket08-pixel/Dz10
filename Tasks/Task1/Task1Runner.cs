@@ -2,9 +2,6 @@ using System.Globalization;
 
 namespace Tasks.Students;
 
-/// <summary>
-/// Сценарий выполнения задачи 1.
-/// </summary>
 public static class Task1Runner
 {
     public static void Run()

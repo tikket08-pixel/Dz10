@@ -1,9 +1,5 @@
 namespace Tumakov11.Buildings;
 
-/// <summary>
-/// Здание из домашнего задания 7.1: уникальный номер, высота, этажность,
-/// количество квартир и подъездов.
-/// </summary>
 public class Building
 {
     private static long _nextUniqueNumber = 1;

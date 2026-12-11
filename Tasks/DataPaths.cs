@@ -1,9 +1,5 @@
 namespace Tasks;
 
-/// <summary>
-/// Определяет пути к файлам данных так, чтобы программа работала и из Visual Studio
-/// (bin/Debug/net8.0), и при запуске из папки проекта.
-/// </summary>
 internal static class DataPaths
 {
     public static string DataDirectory { get; } = ResolveDataDirectory();

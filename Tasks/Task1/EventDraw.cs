@@ -1,9 +1,5 @@
 namespace Tasks.Students;
 
-/// <summary>
-/// Розыгрыш участников мероприятия с учётом того, кто участвовал
-/// в последних трёх мероприятиях.
-/// </summary>
 public static class EventDraw
 {
     public static List<Student> DrawParticipants(
@@ -71,10 +67,6 @@ public static class EventDraw
         return result;
     }
 
-    /// <summary>
-    /// Чем меньше студент участвовал в последних трёх мероприятиях,
-    /// тем больше его вес: 64, 16, 4 или 1.
-    /// </summary>
     private static double CalculateWeight(Student student, IReadOnlyList<ScheduledEvent> recentEvents)
     {
         int participations = recentEvents.Count(
