@@ -20,7 +20,8 @@ internal static class Program
 
     private static void DemonstrateBankAccounts()
     {
-        Console.WriteLine("Упражнение 11.1 / 11.2 (классы банковского счёта — в отдельной сборке DLL)");
+        Console.WriteLine("Упражнение 11.1. Фабрика банковских счетов");
+        Console.WriteLine("Упражнение 11.2. Классы банковского счёта вынесены в отдельную сборку Tumakov11.BankAccounts.dll.");
         Console.WriteLine("Создание счетов через фабрику, хранение в хеш-таблице, закрытие счёта.");
 
         var factory = new FactoryBankAccount();
@@ -52,7 +53,8 @@ internal static class Program
 
     private static void DemonstrateBuildings()
     {
-        Console.WriteLine("Домашнее задание 11.1 / 11.2 (классы здания и Creator — в отдельной сборке DLL)");
+        Console.WriteLine("Домашнее задание 11.1. Фабрика зданий Creator");
+        Console.WriteLine("Домашнее задание 11.2. Классы здания и Creator вынесены в отдельную сборку Tumakov11.Buildings.dll.");
         Console.WriteLine("Создание зданий через Creator, хранение в хеш-таблице, удаление здания.");
 
         Building first = Creator.CreateBuild(25.5, 9, 180, 4);
