@@ -16,7 +16,7 @@ namespace tumakov10.DZ11._2
         }
         public string OwnerName
         {
-            get { return ownerName; }
+            get { return ownerName; } 
             set { ownerName = value; }
         }
         internal MyBankAccount(decimal initialBalance, string ownerName)
