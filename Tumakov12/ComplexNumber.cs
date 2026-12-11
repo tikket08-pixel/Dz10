@@ -1,74 +1,87 @@
+using System;
 using System.Globalization;
 
-namespace Tumakov12.ComplexNumbers;
-
-public sealed class ComplexNumber
+namespace Tumakov12.ComplexNumbers
 {
-    private const double Epsilon = 1e-9;
-
-    public double Real { get; }
-    public double Imaginary { get; }
-
-    public ComplexNumber(double real = 0, double imaginary = 0)
+    public class ComplexNumber
     {
-        Real = real;
-        Imaginary = imaginary;
-    }
+        private const double Epsilon = 1e-9;
 
-    public static ComplexNumber operator +(ComplexNumber left, ComplexNumber right)
-    {
-        return new ComplexNumber(left.Real + right.Real, left.Imaginary + right.Imaginary);
-    }
+        public double Real;
+        public double Imaginary;
 
-    public static ComplexNumber operator -(ComplexNumber left, ComplexNumber right)
-    {
-        return new ComplexNumber(left.Real - right.Real, left.Imaginary - right.Imaginary);
-    }
-
-    public static ComplexNumber operator *(ComplexNumber left, ComplexNumber right)
-    {
-        double real = left.Real * right.Real - left.Imaginary * right.Imaginary;
-        double imaginary = left.Real * right.Imaginary + left.Imaginary * right.Real;
-        return new ComplexNumber(real, imaginary);
-    }
-
-    public override bool Equals(object? obj)
-    {
-        if (obj is not ComplexNumber other)
+        public ComplexNumber(double real = 0, double imaginary = 0)
         {
-            return false;
+            Real = real;
+            Imaginary = imaginary;
         }
 
-        return Math.Abs(Real - other.Real) < Epsilon
-               && Math.Abs(Imaginary - other.Imaginary) < Epsilon;
-    }
-
-    public override int GetHashCode()
-    {
-        return HashCode.Combine(Math.Round(Real, 9), Math.Round(Imaginary, 9));
-    }
-
-    public static bool operator ==(ComplexNumber? left, ComplexNumber? right)
-    {
-        return object.Equals(left, right);
-    }
-
-    public static bool operator !=(ComplexNumber? left, ComplexNumber? right)
-    {
-        return !object.Equals(left, right);
-    }
-
-    public override string ToString()
-    {
-        string realText = Real.ToString("0.###", CultureInfo.InvariantCulture);
-
-        if (Math.Abs(Imaginary) < Epsilon)
+        public static ComplexNumber operator +(ComplexNumber left, ComplexNumber right)
         {
-            return realText;
+            return new ComplexNumber(left.Real + right.Real, left.Imaginary + right.Imaginary);
         }
 
-        string sign = Imaginary >= 0 ? "+" : "-";
-        string imaginaryText = Math.Abs(Imaginary).ToString("0.###", CultureInfo.InvariantCulture);
-        return $"{realText}{sign}{imaginaryText}i";
+        public static ComplexNumber operator -(ComplexNumber left, ComplexNumber right)
+        {
+            return new ComplexNumber(left.Real - right.Real, left.Imaginary - right.Imaginary);
+        }
+
+        public static ComplexNumber operator *(ComplexNumber left, ComplexNumber right)
+        {
+            double real = left.Real * right.Real - left.Imaginary * right.Imaginary;
+            double imaginary = left.Real * right.Imaginary + left.Imaginary * right.Real;
+            return new ComplexNumber(real, imaginary);
+        }
+
+        public override bool Equals(object obj)
+        {
+            ComplexNumber other = obj as ComplexNumber;
+            if (other == null)
+            {
+                return false;
+            }
+
+            return Math.Abs(Real - other.Real) < Epsilon &&
+                   Math.Abs(Imaginary - other.Imaginary) < Epsilon;
+        }
+
+        public override int GetHashCode()
+        {
+            return Math.Round(Real, 9).GetHashCode() ^ Math.Round(Imaginary, 9).GetHashCode();
+        }
+
+        public static bool operator ==(ComplexNumber left, ComplexNumber right)
+        {
+            if ((object)left == null && (object)right == null)
+            {
+                return true;
+            }
+
+            if ((object)left == null || (object)right == null)
+            {
+                return false;
+            }
+
+            return left.Equals(right);
+        }
+
+        public static bool operator !=(ComplexNumber left, ComplexNumber right)
+        {
+            return !(left == right);
+        }
+
+        public override string ToString()
+        {
+            string realText = Real.ToString("0.###", CultureInfo.InvariantCulture);
+
+            if (Math.Abs(Imaginary) < Epsilon)
+            {
+                return realText;
+            }
+
+            string sign = Imaginary >= 0 ? "+" : "-";
+            string imaginaryText = Math.Abs(Imaginary).ToString("0.###", CultureInfo.InvariantCulture);
+            return realText + sign + imaginaryText + "i";
+        }
     }
 }

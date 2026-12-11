@@ -4,7 +4,6 @@
     <OutputType>Exe</OutputType>
     <TargetFramework>net10.0</TargetFramework>
     <ImplicitUsings>enable</ImplicitUsings>
-    <Nullable>enable</Nullable>
     <RootNamespace>Tumakov11</RootNamespace>
     <AssemblyName>Tumakov11</AssemblyName>
   </PropertyGroup>

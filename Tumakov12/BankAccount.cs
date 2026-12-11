@@ -1,57 +1,75 @@
-namespace Tumakov12.BankAccounts;
+using System;
 
-public class BankAccount
+namespace Tumakov12.BankAccounts
 {
-    public string AccountNumber { get; }
-    public string OwnerName { get; }
-    public decimal Balance { get; set; }
-
-    public BankAccount(string accountNumber, string ownerName, decimal balance)
+    public class BankAccount
     {
-        if (string.IsNullOrWhiteSpace(accountNumber))
+        public string AccountNumber;
+        public string OwnerName;
+        public decimal Balance;
+
+        public BankAccount(string accountNumber, string ownerName, decimal balance)
         {
-            throw new ArgumentException("Номер счёта не может быть пустым.", nameof(accountNumber));
+            if (accountNumber == null || accountNumber.Trim().Length == 0)
+            {
+                throw new ArgumentException("Номер счёта не может быть пустым.", "accountNumber");
+            }
+
+            if (ownerName == null || ownerName.Trim().Length == 0)
+            {
+                throw new ArgumentException("Имя владельца не может быть пустым.", "ownerName");
+            }
+
+            AccountNumber = accountNumber.Trim();
+            OwnerName = ownerName.Trim();
+            Balance = balance;
         }
 
-        if (string.IsNullOrWhiteSpace(ownerName))
+        public override string ToString()
         {
-            throw new ArgumentException("Имя владельца не может быть пустым.", nameof(ownerName));
+            return "Счёт №" + AccountNumber + " | Владелец: " + OwnerName + " | Баланс: " + Balance.ToString("N2");
         }
 
-        AccountNumber = accountNumber.Trim();
-        OwnerName = ownerName.Trim();
-        Balance = balance;
-    }
-
-    public override string ToString()
-    {
-        return $"Счёт №{AccountNumber} | Владелец: {OwnerName} | Баланс: {Balance:N2}";
-    }
-
-    public override bool Equals(object? obj)
-    {
-        if (obj is not BankAccount other)
+        public override bool Equals(object obj)
         {
-            return false;
+            BankAccount other = obj as BankAccount;
+            if (other == null)
+            {
+                return false;
+            }
+
+            return AccountNumber == other.AccountNumber &&
+                   OwnerName == other.OwnerName &&
+                   Balance == other.Balance;
         }
 
-        return AccountNumber == other.AccountNumber
-               && OwnerName == other.OwnerName
-               && Balance == other.Balance;
-    }
+        public override int GetHashCode()
+        {
+            int hash = 17;
+            hash = hash * 31 + AccountNumber.GetHashCode();
+            hash = hash * 31 + OwnerName.GetHashCode();
+            hash = hash * 31 + Balance.GetHashCode();
+            return hash;
+        }
 
-    public override int GetHashCode()
-    {
-        return HashCode.Combine(AccountNumber, OwnerName, Balance);
-    }
+        public static bool operator ==(BankAccount left, BankAccount right)
+        {
+            if ((object)left == null && (object)right == null)
+            {
+                return true;
+            }
 
-    public static bool operator ==(BankAccount? left, BankAccount? right)
-    {
-        return object.Equals(left, right);
-    }
+            if ((object)left == null || (object)right == null)
+            {
+                return false;
+            }
 
-    public static bool operator !=(BankAccount? left, BankAccount? right)
-    {
-        return !object.Equals(left, right);
+            return left.Equals(right);
+        }
+
+        public static bool operator !=(BankAccount left, BankAccount right)
+        {
+            return !(left == right);
+        }
     }
 }

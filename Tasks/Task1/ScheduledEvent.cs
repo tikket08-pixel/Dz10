@@ -1,3 +1,19 @@
-namespace Tasks.Students;
+using System;
+using System.Collections.Generic;
 
-public sealed record ScheduledEvent(DateTime Date, string Name, IReadOnlyList<Student> Participants);
+namespace Tasks.Students
+{
+    public class ScheduledEvent
+    {
+        public DateTime Date;
+        public string Name;
+        public List<Student> Participants;
+
+        public ScheduledEvent(DateTime date, string name, List<Student> participants)
+        {
+            Date = date;
+            Name = name;
+            Participants = participants;
+        }
+    }
+}

@@ -1,139 +1,155 @@
+using System;
+using System.Collections.Generic;
 using System.Globalization;
-using System.Text;
+using System.IO;
 
-namespace Tasks.Students;
-
-public sealed class EventHistoryFile
+namespace Tasks.Students
 {
-    private readonly string _filePath;
-
-    public EventHistoryFile(string filePath)
+    public class EventHistoryFile
     {
-        _filePath = filePath;
-    }
+        private string _filePath;
 
-    public string FilePath => _filePath;
-
-    public IReadOnlyList<ScheduledEvent> LoadAll()
-    {
-        var events = new List<ScheduledEvent>();
-
-        if (!File.Exists(_filePath))
+        public EventHistoryFile(string filePath)
         {
+            _filePath = filePath;
+        }
+
+        public string FilePath
+        {
+            get { return _filePath; }
+        }
+
+        public List<ScheduledEvent> LoadAll()
+        {
+            List<ScheduledEvent> events = new List<ScheduledEvent>();
+
+            if (!File.Exists(_filePath))
+            {
+                return events;
+            }
+
+            string[] lines = File.ReadAllLines(_filePath);
+            int i = 0;
+
+            while (i < lines.Length)
+            {
+                string line = lines[i].Trim();
+
+                if (line.Length == 0)
+                {
+                    i++;
+                    continue;
+                }
+
+                string[] parts = line.Split(';');
+                DateTime date;
+
+                if (parts.Length < 2 ||
+                    !DateTime.TryParseExact(parts[0].Trim(), "dd.MM.yyyy", CultureInfo.InvariantCulture, DateTimeStyles.None, out date))
+                {
+                    i++;
+                    continue;
+                }
+
+                string eventName = parts[1].Trim();
+                List<Student> participants = new List<Student>();
+                i++;
+
+                while (i < lines.Length && lines[i].Length > 0 && char.IsWhiteSpace(lines[i][0]))
+                {
+                    string participantLine = lines[i].Trim();
+                    int separatorIndex = participantLine.LastIndexOf(" (");
+
+                    if (separatorIndex > 0 && participantLine.EndsWith(")"))
+                    {
+                        string fullName = participantLine.Substring(0, separatorIndex).Trim();
+                        string group = participantLine.Substring(separatorIndex + 2, participantLine.Length - separatorIndex - 3).Trim();
+
+                        if (fullName.Length > 0 && group.Length > 0)
+                        {
+                            participants.Add(new Student(fullName, group));
+                        }
+                    }
+
+                    i++;
+                }
+
+                events.Add(new ScheduledEvent(date, eventName, participants));
+            }
+
             return events;
         }
 
-        DateTime? currentDate = null;
-        string? currentName = null;
-        List<Student>? currentParticipants = null;
-
-        void FlushCurrent()
+        public List<ScheduledEvent> LoadLast(int count)
         {
-            if (currentDate.HasValue && currentName is not null && currentParticipants is not null)
+            List<ScheduledEvent> lastEvents = new List<ScheduledEvent>();
+
+            if (count <= 0)
             {
-                events.Add(new ScheduledEvent(currentDate.Value, currentName, currentParticipants));
+                return lastEvents;
             }
 
-            currentDate = null;
-            currentName = null;
-            currentParticipants = null;
-        }
+            List<ScheduledEvent> events = LoadAll();
 
-        foreach (string rawLine in File.ReadAllLines(_filePath))
-        {
-            if (string.IsNullOrWhiteSpace(rawLine))
+            for (int i = 0; i < events.Count - 1; i++)
             {
-                FlushCurrent();
-                continue;
-            }
-
-            if (!char.IsWhiteSpace(rawLine[0]))
-            {
-                FlushCurrent();
-
-                string[] parts = rawLine.Split(';');
-                if (parts.Length < 2)
+                for (int j = 0; j < events.Count - 1 - i; j++)
                 {
-                    continue;
-                }
-
-                if (!DateTime.TryParseExact(
-                        parts[0].Trim(),
-                        "dd.MM.yyyy",
-                        CultureInfo.InvariantCulture,
-                        DateTimeStyles.None,
-                        out DateTime date))
-                {
-                    continue;
-                }
-
-                currentDate = date;
-                currentName = parts[1].Trim();
-                currentParticipants = new List<Student>();
-            }
-            else if (currentParticipants is not null)
-            {
-                string line = rawLine.Trim();
-                int separatorIndex = line.LastIndexOf(" (", StringComparison.Ordinal);
-
-                if (separatorIndex > 0 && line.EndsWith(')'))
-                {
-                    string name = line[..separatorIndex].Trim();
-                    string group = line[(separatorIndex + 2)..^1].Trim();
-
-                    if (name.Length > 0 && group.Length > 0)
+                    if (events[j].Date > events[j + 1].Date)
                     {
-                        currentParticipants.Add(new Student(name, group));
+                        ScheduledEvent temp = events[j];
+                        events[j] = events[j + 1];
+                        events[j + 1] = temp;
                     }
                 }
             }
+
+            int start = events.Count - count;
+            if (start < 0)
+            {
+                start = 0;
+            }
+
+            for (int i = start; i < events.Count; i++)
+            {
+                lastEvents.Add(events[i]);
+            }
+
+            return lastEvents;
         }
 
-        FlushCurrent();
-        return events;
-    }
-
-    public IReadOnlyList<ScheduledEvent> LoadLast(int count)
-    {
-        if (count <= 0)
+        public void CreateEvent(DateTime date, string name)
         {
-            return Array.Empty<ScheduledEvent>();
+            EnsureDirectoryExists();
+
+            using (StreamWriter writer = new StreamWriter(_filePath, true))
+            {
+                writer.WriteLine(date.ToString("dd.MM.yyyy") + "; " + name + "; Участники:");
+            }
         }
 
-        return LoadAll()
-            .OrderBy(scheduledEvent => scheduledEvent.Date)
-            .TakeLast(count)
-            .ToList();
-    }
-
-    public void CreateEvent(DateTime date, string name)
-    {
-        EnsureDirectoryExists();
-
-        using var writer = new StreamWriter(_filePath, append: true, new UTF8Encoding(false));
-        writer.WriteLine($"{date:dd.MM.yyyy}; {name}; Участники:");
-    }
-
-    public void AppendParticipants(IEnumerable<Student> participants)
-    {
-        EnsureDirectoryExists();
-
-        using var writer = new StreamWriter(_filePath, append: true, new UTF8Encoding(false));
-
-        foreach (Student student in participants)
+        public void AppendParticipants(List<Student> participants)
         {
-            writer.WriteLine($"    {student.FullName} ({student.Group})");
+            EnsureDirectoryExists();
+
+            using (StreamWriter writer = new StreamWriter(_filePath, true))
+            {
+                for (int i = 0; i < participants.Count; i++)
+                {
+                    writer.WriteLine("    " + participants[i].FullName + " (" + participants[i].Group + ")");
+                }
+
+                writer.WriteLine();
+            }
         }
 
-        writer.WriteLine();
-    }
-
-    private void EnsureDirectoryExists()
-    {
-        string? directory = Path.GetDirectoryName(_filePath);
-        if (!string.IsNullOrWhiteSpace(directory))
+        private void EnsureDirectoryExists()
         {
-            Directory.CreateDirectory(directory);
+            string directory = Path.GetDirectoryName(_filePath);
+            if (directory != null && directory.Length > 0)
+            {
+                Directory.CreateDirectory(directory);
+            }
         }
     }
 }

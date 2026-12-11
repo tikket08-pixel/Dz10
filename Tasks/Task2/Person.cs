@@ -1,38 +1,53 @@
-namespace Tasks.Hobbies;
+using System;
 
-public sealed class Person
+namespace Tasks.Hobbies
 {
-    private readonly string[] _keywords;
-
-    public string Name { get; }
-    public string Hobby { get; }
-    public string Reaction { get; }
-
-    public Person(string name, string hobby, string reaction, params string[] keywords)
+    public class Person
     {
-        if (string.IsNullOrWhiteSpace(name))
+        public string Name;
+        public string Hobby;
+        public string Reaction;
+        private string _keyword;
+
+        public Person(string name, string hobby, string reaction, string keyword)
         {
-            throw new ArgumentException("Имя не может быть пустым.", nameof(name));
+            if (name == null || name.Trim().Length == 0)
+            {
+                throw new ArgumentException("Имя не может быть пустым.", "name");
+            }
+
+            if (hobby == null || hobby.Trim().Length == 0)
+            {
+                throw new ArgumentException("Увлечение не может быть пустым.", "hobby");
+            }
+
+            Name = name.Trim();
+            Hobby = hobby.Trim();
+            Reaction = reaction;
+
+            if (keyword == null || keyword.Trim().Length == 0)
+            {
+                _keyword = Hobby.ToLower();
+            }
+            else
+            {
+                _keyword = keyword.Trim().ToLower();
+            }
         }
 
-        if (string.IsNullOrWhiteSpace(hobby))
+        public bool IsInterestedIn(string eventName)
         {
-            throw new ArgumentException("Увлечение не может быть пустым.", nameof(hobby));
+            if (eventName == null)
+            {
+                return false;
+            }
+
+            return eventName.ToLower().Contains(_keyword);
         }
 
-        Name = name.Trim();
-        Hobby = hobby.Trim();
-        Reaction = reaction;
-        _keywords = keywords.Length > 0 ? keywords : new[] { Hobby };
-    }
-
-    public bool IsInterestedIn(string eventName)
-    {
-        return _keywords.Any(keyword => eventName.Contains(keyword, StringComparison.OrdinalIgnoreCase));
-    }
-
-    public override string ToString()
-    {
-        return $"{Name} — хобби: {Hobby}";
+        public override string ToString()
+        {
+            return Name + " — хобби: " + Hobby;
+        }
     }
 }

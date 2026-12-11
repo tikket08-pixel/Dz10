@@ -1,8 +1,9 @@
-namespace Tumakov11.BankAccounts;
-
-public enum BankAccountType
+namespace Tumakov11.BankAccounts
 {
-    Debit,
-    Credit,
-    Deposit
+    public enum BankAccountType
+    {
+        Debit,
+        Credit,
+        Deposit
+    }
 }

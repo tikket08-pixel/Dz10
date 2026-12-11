@@ -1,23 +1,25 @@
+using System;
 using System.Text;
 using Tasks.Hobbies;
 using Tasks.Students;
 
-namespace Tasks;
-
-internal static class Program
+namespace Tasks
 {
-    private static void Main()
+    internal static class Program
     {
-        Console.OutputEncoding = Encoding.UTF8;
+        private static void Main()
+        {
+            Console.OutputEncoding = Encoding.UTF8;
 
-        Console.WriteLine("Лабораторная работа 10. Задачи");
-        Console.WriteLine(new string('=', 60));
+            Console.WriteLine("Лабораторная работа 10. Задачи");
+            Console.WriteLine(new string('=', 60));
 
-        Task1Runner.Run();
+            Task1Runner.Run();
 
-        Console.WriteLine();
-        Console.WriteLine(new string('=', 60));
+            Console.WriteLine();
+            Console.WriteLine(new string('=', 60));
 
-        Task2Runner.Run();
+            Task2Runner.Run();
+        }
     }
 }

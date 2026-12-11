@@ -1,25 +1,23 @@
-namespace Tasks;
+using System;
+using System.IO;
 
-internal static class DataPaths
+namespace Tasks
 {
-    public static string DataDirectory { get; } = ResolveDataDirectory();
-    public static string StudentsFile => Path.Combine(DataDirectory, "students.txt");
-    public static string EventsFile => Path.Combine(DataDirectory, "events.txt");
-
-    private static string ResolveDataDirectory()
+    internal static class DataPaths
     {
-        var directory = new DirectoryInfo(AppContext.BaseDirectory);
-
-        while (directory is not null)
+        public static string DataDirectory
         {
-            if (File.Exists(Path.Combine(directory.FullName, "Tasks.csproj")))
-            {
-                return Path.Combine(directory.FullName, "Data");
-            }
-
-            directory = directory.Parent;
+            get { return Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "Data"); }
         }
 
-        return Path.Combine(AppContext.BaseDirectory, "Data");
+        public static string StudentsFile
+        {
+            get { return Path.Combine(DataDirectory, "students.txt"); }
+        }
+
+        public static string EventsFile
+        {
+            get { return Path.Combine(DataDirectory, "events.txt"); }
+        }
     }
 }

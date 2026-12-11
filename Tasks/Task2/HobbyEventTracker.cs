@@ -1,48 +1,66 @@
-namespace Tasks.Hobbies;
+using System;
+using System.Collections.Generic;
 
-public sealed class HobbyEventTracker
+namespace Tasks.Hobbies
 {
-    private readonly IReadOnlyList<Person> _people;
-
-    public HobbyEventTracker(IReadOnlyList<Person> people)
+    public class HobbyEventTracker
     {
-        _people = people ?? throw new ArgumentNullException(nameof(people));
-    }
+        private Person[] _people;
 
-    public void PrintPeople()
-    {
-        foreach (Person person in _people)
+        public HobbyEventTracker(Person[] people)
         {
-            Console.WriteLine($"  {person}");
-        }
-    }
+            if (people == null)
+            {
+                throw new ArgumentNullException("people");
+            }
 
-    public IReadOnlyList<Person> FindInterested(string eventName)
-    {
-        if (string.IsNullOrWhiteSpace(eventName))
-        {
-            return Array.Empty<Person>();
+            _people = people;
         }
 
-        return _people
-            .Where(person => person.IsInterestedIn(eventName))
-            .ToList();
-    }
-
-    public void PrintReactions(string eventName)
-    {
-        IReadOnlyList<Person> interested = FindInterested(eventName);
-
-        if (interested.Count == 0)
+        public void PrintPeople()
         {
-            Console.WriteLine($"Событие «{eventName}» никого не заинтересовало.");
-            return;
+            for (int i = 0; i < _people.Length; i++)
+            {
+                Console.WriteLine("  " + _people[i].ToString());
+            }
         }
 
-        Console.WriteLine("Реакции на событие:");
-        foreach (Person person in interested)
+        public List<Person> FindInterested(string eventName)
         {
-            Console.WriteLine($"  {person.Name} ({person.Hobby}): {person.Reaction}");
+            List<Person> interested = new List<Person>();
+
+            if (eventName == null || eventName.Trim().Length == 0)
+            {
+                return interested;
+            }
+
+            for (int i = 0; i < _people.Length; i++)
+            {
+                if (_people[i].IsInterestedIn(eventName))
+                {
+                    interested.Add(_people[i]);
+                }
+            }
+
+            return interested;
+        }
+
+        public void PrintReactions(string eventName)
+        {
+            List<Person> interested = FindInterested(eventName);
+
+            if (interested.Count == 0)
+            {
+                Console.WriteLine("Событие «" + eventName + "» никого не заинтересовало.");
+                return;
+            }
+
+            Console.WriteLine("Реакции на событие:");
+
+            for (int i = 0; i < interested.Count; i++)
+            {
+                Console.WriteLine("  " + interested[i].Name + " (" + interested[i].Hobby + "): " + interested[i].Reaction);
+            }
         }
     }
 }

@@ -3,7 +3,6 @@
   <PropertyGroup>
     <TargetFramework>net10.0</TargetFramework>
     <ImplicitUsings>enable</ImplicitUsings>
-    <Nullable>enable</Nullable>
     <RootNamespace>Tumakov11.Buildings</RootNamespace>
     <AssemblyName>Tumakov11.Buildings</AssemblyName>
   </PropertyGroup>
