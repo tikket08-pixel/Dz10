@@ -1,0 +1,17 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net8.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <RootNamespace>Tumakov11</RootNamespace>
+    <AssemblyName>Tumakov11</AssemblyName>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Tumakov11.BankAccounts\Tumakov11.BankAccounts.csproj" />
+    <ProjectReference Include="..\Tumakov11.Buildings\Tumakov11.Buildings.csproj" />
+  </ItemGroup>
+
+</Project>
